@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div>
+        <div class="header">
+            <h1>Sell Stocks</h1>
+        </div>
+        <form action="/sell" method="post">
+            <div class="d-flex flex-row justify-content-center">
+                <div class="mb-3">
+                    <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="symbol" placeholder="Stock Symbol" type="text">
+                </div>
+                <div class="mb-3">
+                    <input class="form-control mx-auto w-auto" name="shares" placeholder="Shares Amount" type="text">
+                </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Sell Stock</button>
+        </form>
+    </div>
+    <div>
+        <p>
+            {{ stock_message }}
+        </p>
+        <p class="fs-2 fw-bolder">
+            {{ stock_amount }}
+        </p>
+    </div>
+{% endblock %}
